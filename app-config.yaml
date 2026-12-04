@@ -97,10 +97,11 @@ catalog:
         tenantId: ${AUTH_MICROSOFT_TENANT_ID}
         clientId: ${AUTH_MICROSOFT_CLIENT_ID}
         clientSecret: ${AUTH_MICROSOFT_CLIENT_SECRET}
+        queryMode: advanced
         # Optional configuration block
         user:
           # Filter to exclude service accounts and system users
-          filter: "userType eq 'Member'"
+          filter: "userType eq 'Member' or endswith(mail,'@justice.gov.uk')"
           select: [ 'id', 'displayName', 'mail', 'userPrincipalName' ]
         group:
           # Filter out groups with problematic names (too long or invalid characters)
